@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 
 const KitPage = lazy(() => import('./kit/KitPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
+const Onboarding = lazy(() => import('./app/screens/Onboarding'))
 const Home = lazy(() => import('./app/screens/Home'))
 const Voice = lazy(() => import('./app/screens/Voice'))
 const BakiList = lazy(() => import('./app/screens/BakiList'))
@@ -12,6 +13,7 @@ const Scan = lazy(() => import('./app/screens/Scan'))
 const Stock = lazy(() => import('./app/screens/Stock'))
 const Forecast = lazy(() => import('./app/screens/Forecast'))
 const Score = lazy(() => import('./app/screens/Score'))
+const More = lazy(() => import('./app/screens/More'))
 
 function page(C: LazyExoticComponent<ComponentType>) {
   return (
@@ -40,6 +42,7 @@ export const router = createBrowserRouter([
     element: page(AppLayout),
     children: [
       { index: true, element: <AppIndex /> },
+      { path: 'onboarding', Component: Onboarding },
       { path: 'home', Component: Home },
       { path: 'voice', Component: Voice },
       { path: 'baki', Component: BakiList },
@@ -49,6 +52,7 @@ export const router = createBrowserRouter([
       { path: 'stock', Component: Stock },
       { path: 'forecast', Component: Forecast },
       { path: 'score', Component: Score },
+      { path: 'more', Component: More },
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
   },
