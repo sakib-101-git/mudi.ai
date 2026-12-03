@@ -203,6 +203,7 @@ export type MemoField = 'item' | 'qty' | 'price' | 'expiry'
 
 export interface MemoRow {
   id: string
+  productId: string
   item: L10n
   qty: number
   unit: L10n

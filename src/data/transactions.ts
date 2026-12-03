@@ -53,6 +53,7 @@ function buildDaily(): DailySummary[] {
 export const daily: DailySummary[] = buildDaily()
 export const today: DailySummary = daily[daily.length - 1]
 export const yesterday: DailySummary = daily[daily.length - 2]
+export const sameDayLastWeek: DailySummary = daily[daily.length - 8]
 
 /** Today's sales by hour, 7am → 9pm (index 0 = 7am). Sums to today's cash + baki. */
 export const todayHourly: number[] = [180, 420, 760, 950, 640, 520, 480, 610, 890, 1340, 1620, 1180, 720, 0, 0]
@@ -85,3 +86,9 @@ export function sumRange(days: DailySummary[]) {
 
 export const last7 = daily.slice(-7)
 export const last30 = daily.slice(-30)
+
+/**
+ * Data completeness used by Hisab and the score: cash sales recorded on 54 of 60 days, 7 of 10
+ * supplier memos scanned → 0.9 × 0.5 + 0.7 × 0.5 ≈ 0.8 (shown as 82% with stock counts).
+ */
+export const completeness = { value: 0.82, missingCashDays: MISSING_CASH.size, unscannedMemos: 3 }

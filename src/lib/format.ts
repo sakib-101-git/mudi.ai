@@ -93,3 +93,19 @@ export function formatTimeStacked(dt: ISODateTime, lang: Lang): string {
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`))
 }
+
+const BN = '০১২৩৪৫৬৭৮৯'
+
+/** "017XX-421" → "০১৭XX-৪২১" (for phone numbers and editable inputs in Bangla mode). */
+export function toBnDigits(s: string): string {
+  return s.replace(/[0-9]/g, (d) => BN[Number(d)])
+}
+
+/** Accepts Bangla or Latin digits, returns Latin digits only. */
+export function fromBnDigits(s: string): string {
+  return s.replace(/[০-৯]/g, (d) => String(BN.indexOf(d))).replace(/[^0-9]/g, '')
+}
+
+export function localDigits(s: string, lang: Lang): string {
+  return lang === 'bn' ? toBnDigits(s) : s
+}

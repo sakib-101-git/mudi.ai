@@ -14,14 +14,16 @@ interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   tone?: Tone
   count?: ReactNode
   icon?: ReactNode
+  /** false for one-off action chips (no aria-pressed). */
+  toggle?: boolean
 }
 
-/** Filter chip (ageing buckets, tabs, suggested actions). Uses aria-pressed for state. */
-export function Chip({ selected = false, tone = 'ink', count, icon, className = '', children, ...rest }: ChipProps) {
+/** Filter chip (ageing buckets, tabs) with aria-pressed, or an action chip with toggle={false}. */
+export function Chip({ selected = false, tone = 'ink', count, icon, toggle = true, className = '', children, ...rest }: ChipProps) {
   return (
     <button
       type="button"
-      aria-pressed={selected}
+      aria-pressed={toggle ? selected : undefined}
       className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition-colors ${
         selected
           ? ACTIVE[tone]
