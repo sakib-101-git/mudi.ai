@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { SvgDefs } from '../components/SvgDefs'
+import { flags } from '../data/flags'
 import { useT } from '../i18n/useT'
 import { BusinessModel } from './BusinessModel'
 import { Faq } from './Faq'
@@ -19,7 +20,8 @@ import { WhyMudi } from './WhyMudi'
 
 /**
  * `/`: the showcase. Story → how it works → demo video → live phone tour → score → lenders → why Mudi.ai →
- * business model → impact → validation → FAQ → roadmap & team.
+ * business model → impact → validation → FAQ → roadmap & team. Video and validation are behind flags
+ * (src/data/flags.ts) until they have real content.
  */
 export default function LandingPage() {
   const { t } = useT()
@@ -40,14 +42,14 @@ export default function LandingPage() {
         <Hero />
         <Story />
         <HowItWorks />
-        <VideoTeaser />
+        {flags.showVideo && <VideoTeaser />}
         <ScreenTour />
         <ScoreStory />
         <LenderTeaser />
         <WhyMudi />
         <BusinessModel />
         <Impact />
-        <Validation />
+        {flags.showValidation && <Validation />}
         <Faq />
         <Roadmap />
       </main>
