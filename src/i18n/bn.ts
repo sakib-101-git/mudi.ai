@@ -1,3 +1,4 @@
+import { landingBn } from './landing'
 import { lenderBn } from './lender'
 import { stageBn } from './stage'
 
@@ -335,6 +336,7 @@ export const bn = {
   },
   stage: stageBn,
   lender: lenderBn,
+  landing: landingBn,
 }
 
 export type Dict = typeof bn

@@ -26,6 +26,15 @@ export function LangProvider({ children }: { children: ReactNode }) {
     }
   }, [lang])
 
+  // Keep other same-origin documents in step (another tab, or the live phone iframe on the landing page).
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === KEY && (e.newValue === 'bn' || e.newValue === 'en')) setLang(e.newValue)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   const value = useMemo(() => ({ lang, setLang }), [lang])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }

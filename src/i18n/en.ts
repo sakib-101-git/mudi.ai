@@ -1,4 +1,5 @@
 import type { Dict } from './bn'
+import { landingEn } from './landing'
 import { lenderEn } from './lender'
 import { stageEn } from './stage'
 
@@ -336,4 +337,5 @@ export const en: Dict = {
   },
   stage: stageEn,
   lender: lenderEn,
+  landing: landingEn,
 }
