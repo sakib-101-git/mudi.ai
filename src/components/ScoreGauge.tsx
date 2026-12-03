@@ -10,11 +10,25 @@ const START = 200 // degrees, lower-left
 const SWEEP = 220
 const STEP = 20 // points per painted segment
 
-const BAND_TEXT: Record<ScoreBand, string> = {
-  building: 'bg-lal/12 text-lal',
-  fair: 'bg-haldi/25 text-haldi-ink',
-  good: 'bg-kochu/12 text-kochu',
-  strong: 'bg-kochu text-paper',
+const BAND_TEXT: Record<'paper' | 'night', Record<ScoreBand, string>> = {
+  paper: {
+    building: 'bg-lal/12 text-lal',
+    fair: 'bg-haldi/25 text-haldi-ink',
+    good: 'bg-kochu/12 text-kochu',
+    strong: 'bg-kochu text-paper',
+  },
+  night: {
+    building: 'bg-lal-night/15 text-lal-night',
+    fair: 'bg-haldi/20 text-haldi',
+    good: 'bg-kochu-night/15 text-kochu-night',
+    strong: 'bg-kochu-night text-night',
+  },
+}
+
+/** Ink colours per surface: paper (shopkeeper app) or night ledger (lender). */
+const TONE = {
+  paper: { soft: 'stroke-ink-soft', softFill: 'fill-ink-soft', text: 'text-ink-soft', num: 'text-ink-blue', nib: 'fill-paper stroke-ink', dot: 'fill-ink-blue' },
+  night: { soft: 'stroke-night-soft', softFill: 'fill-night-soft', text: 'text-night-soft', num: 'text-night-text', nib: 'fill-night stroke-night-text', dot: 'fill-haldi' },
 }
 
 function polar(angleDeg: number, r: number) {
@@ -46,10 +60,12 @@ interface ScoreGaugeProps {
   className?: string
   /** Show the band pill under the number. */
   showBand?: boolean
+  tone?: 'paper' | 'night'
 }
 
 /** Hand-drawn scale: painted arc with ruler ticks, count-up number in Tiro Bangla. */
-export function ScoreGauge({ value, max = 900, className = '', showBand = true }: ScoreGaugeProps) {
+export function ScoreGauge({ value, max = 900, className = '', showBand = true, tone = 'paper' }: ScoreGaugeProps) {
+  const c = TONE[tone]
   const { t, num, f } = useT()
   const [ref, v] = useCountUp<SVGSVGElement>(value, 1.6)
   const band = bandFor(value)
@@ -65,7 +81,7 @@ export function ScoreGauge({ value, max = 900, className = '', showBand = true }
       <svg ref={ref} viewBox="0 0 300 222" className="block w-full overflow-visible" aria-hidden="true">
         <g filter="url(#mudi-hand)">
           {/* pencil baseline of the scale, just outside the painted band */}
-          <path d={arc(0, max, max, R + 12)} className="fill-none stroke-ink-soft/60" strokeWidth="1.2" />
+          <path d={arc(0, max, max, R + 12)} className={`fill-none ${c.soft} opacity-60`} strokeWidth="1.2" />
           {/* painted band */}
           {Array.from({ length: max / STEP }, (_, i) => {
             const v0 = i * STEP
@@ -94,7 +110,7 @@ export function ScoreGauge({ value, max = 900, className = '', showBand = true }
                 y1={p0.y}
                 x2={p1.x}
                 y2={p1.y}
-                className="stroke-ink-soft"
+                className={c.soft}
                 strokeWidth={major ? 1.8 : 0.9}
                 strokeLinecap="round"
               />
@@ -104,22 +120,22 @@ export function ScoreGauge({ value, max = 900, className = '', showBand = true }
         {LABELS.map((lv) => {
           const p = polar(START - (SWEEP * lv) / max, R + 34)
           return (
-            <text key={lv} x={p.x} y={p.y + 4} textAnchor="middle" className="figures fill-ink-soft text-[11px]">
+            <text key={lv} x={p.x} y={p.y + 4} textAnchor="middle" className={`figures ${c.softFill} text-[11px]`}>
               {num(lv)}
             </text>
           )
         })}
         {/* the nib */}
-        <circle cx={tip.x} cy={tip.y} r="11" className="fill-paper stroke-ink" strokeWidth="2.5" />
-        <circle cx={tip.x} cy={tip.y} r="4.5" className="fill-ink-blue" />
+        <circle cx={tip.x} cy={tip.y} r="11" className={c.nib} strokeWidth="2.5" />
+        <circle cx={tip.x} cy={tip.y} r="4.5" className={c.dot} />
       </svg>
       <div className="pointer-events-none absolute inset-x-0 bottom-[5%] flex flex-col items-center">
-        <span className="font-head text-7xl leading-none text-ink-blue">
+        <span className={`font-head text-7xl leading-none ${c.num}`}>
           {num(shown)}
         </span>
-        <span className="mt-1 text-sm text-ink-soft">{f(t.gauge.outOf, { max })}</span>
+        <span className={`mt-1 text-sm ${c.text}`}>{f(t.gauge.outOf, { max })}</span>
         {showBand && (
-          <span className={`mt-2 rounded-full px-3 py-0.5 text-sm font-semibold ${BAND_TEXT[band]}`}>
+          <span className={`mt-2 rounded-full px-3 py-0.5 text-sm font-semibold ${BAND_TEXT[tone][band]}`}>
             {t.band[band]}
           </span>
         )}
