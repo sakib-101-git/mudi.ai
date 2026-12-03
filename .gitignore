@@ -1,0 +1,23 @@
+# dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# env & secrets (none should ever exist in this repo)
+.env
+.env.*
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# local tooling
+.claude/settings.local.json
+.vercel/
+*.log
