@@ -6,7 +6,7 @@
 > recognition and no OCR yet: the voice and memo-scan flows play scripted sequences from local mock data.
 > All people, shops and lenders are fictional.
 
-**Live mockup:** _link added after the first Vercel deploy_ <!-- TODO(deploy): paste the public Vercel URL here -->
+**Live mockup:** https://mudi-ai.vercel.app
 
 Track: **Microfinance & Financial Inclusion** · SDG targets **8.10 · 1.4 · 8.3 · 12.3**
 
