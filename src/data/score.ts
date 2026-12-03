@@ -76,3 +76,34 @@ export const SCORE_BANDS: { band: ScoreBand; min: number; max: number }[] = [
 export function bandFor(value: number): ScoreBand {
   return SCORE_BANDS.find((b) => value >= b.min && value <= b.max)?.band ?? 'building'
 }
+
+/**
+ * Mock rules for the Score screen's "what if" simulator. Illustrative only, and kept consistent with the
+ * factors and tips above; not a real model (the scoring model is a build-phase item).
+ * - Collecting dues older than 60 days: in proportion, ৳13,900 → +20 pts (the tip's +20; the rest of the
+ *   −38 penalty would fade only as the late-payment history ages).
+ * - Speaking cash sales every day next month wins back the `missing-cash` penalty (30 days → +22, tip: +15–25).
+ * - Each month of scanned supplier memos adds 5 pts (3 months → +15, tip: +10–15).
+ */
+export const WHAT_IF = {
+  oldBaki: { max: 13900, step: 100, points: 20 },
+  cashDays: { options: [0, 10, 20, 30], points: 22 },
+  memoMonths: { options: [0, 1, 2, 3], perMonth: 5 },
+} as const
+
+export interface WhatIfInput {
+  oldBakiCollected: number
+  cashDays: number
+  memoMonths: number
+}
+
+export function simulateScore(input: WhatIfInput): { value: number; gain: number; parts: { oldBaki: number; cash: number; memos: number } } {
+  const r = WHAT_IF
+  const parts = {
+    oldBaki: Math.round((r.oldBaki.points * Math.min(input.oldBakiCollected, r.oldBaki.max)) / r.oldBaki.max),
+    cash: Math.round((r.cashDays.points * input.cashDays) / 30),
+    memos: r.memoMonths.perMonth * input.memoMonths,
+  }
+  const gain = parts.oldBaki + parts.cash + parts.memos
+  return { value: Math.min(score.max, score.value + gain), gain, parts }
+}

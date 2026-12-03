@@ -12,6 +12,7 @@ import { rise, stagger } from '../../lib/motion'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { Section } from '../components/Section'
 import { ShareSheet } from './score/ShareSheet'
+import { WhatIf } from './score/WhatIf'
 
 export default function Score() {
   const { t, l, f, date, num } = useT()
@@ -76,6 +77,10 @@ export default function Score() {
               </li>
             ))}
           </ol>
+        </Section>
+
+        <Section title={t.score.whatIf.title} id="what-if">
+          <WhatIf />
         </Section>
       </motion.div>
       <ShareSheet open={sharing} onClose={() => setSharing(false)} />
