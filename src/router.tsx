@@ -10,6 +10,7 @@ const CustomerDetail = lazy(() => import('./app/screens/CustomerDetail'))
 const Hisab = lazy(() => import('./app/screens/Hisab'))
 const Scan = lazy(() => import('./app/screens/Scan'))
 const Stock = lazy(() => import('./app/screens/Stock'))
+const Forecast = lazy(() => import('./app/screens/Forecast'))
 
 function page(C: LazyExoticComponent<ComponentType>) {
   return (
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
       { path: 'hisab', Component: Hisab },
       { path: 'scan', Component: Scan },
       { path: 'stock', Component: Stock },
+      { path: 'forecast', Component: Forecast },
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
   },
