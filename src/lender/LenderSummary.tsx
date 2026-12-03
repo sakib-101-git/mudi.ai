@@ -22,7 +22,7 @@ export function LenderSummary({ applicants, band, onBand }: Props) {
   const counts = SCORE_BANDS.map((b) => ({ ...b, n: applicants.filter((a) => a.band === b.band).length }))
 
   return (
-    <motion.section variants={rise} aria-label={t.lender.pageTitle} className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+    <motion.section variants={rise} aria-label={t.lender.summaryLabel} className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
       <div>
         <p className="flex items-baseline gap-3">
           <span ref={ref} className="font-head text-7xl leading-none text-night-text md:text-8xl">

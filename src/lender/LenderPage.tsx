@@ -74,8 +74,14 @@ export default function LenderPage() {
   return (
     <div className="night night-grain min-h-dvh">
       <SvgDefs />
+      <a
+        href="#lender-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-night-text focus:px-4 focus:py-2 focus:text-night"
+      >
+        {t.app.skipToContent}
+      </a>
       <LenderHeader />
-      <motion.main variants={stagger(0.07)} initial="hidden" animate="show" className="mx-auto max-w-[1440px] space-y-8 px-4 py-6 md:px-8 md:py-8">
+      <motion.main id="lender-main" tabIndex={-1} variants={stagger(0.07)} initial="hidden" animate="show" className="mx-auto max-w-[1440px] space-y-8 px-4 py-6 md:px-8 md:py-8">
         <motion.div variants={rise} className="flex flex-wrap items-baseline justify-between gap-2">
           <h1 className="font-head text-4xl text-night-text md:text-5xl">{t.lender.pageTitle}</h1>
           <p className="text-sm text-night-soft">

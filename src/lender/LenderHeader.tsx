@@ -24,11 +24,11 @@ export function LenderHeader() {
         <nav aria-label={t.nav.main} className="-ml-3 flex flex-1 items-center gap-1 text-sm sm:ml-0 sm:flex-none">
           <Link to="/app/home" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-semibold text-teal-night hover:bg-night-2">
             <DeviceMobile size={18} weight="duotone" aria-hidden="true" />
-            <span className="hidden sm:inline">{t.lender.shopApp}</span>
+            <span className="max-sm:sr-only">{t.lender.shopApp}</span>
           </Link>
           <Link to="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-semibold text-teal-night hover:bg-night-2">
             <Storefront size={18} weight="duotone" aria-hidden="true" />
-            <span className="hidden sm:inline">{t.lender.landing}</span>
+            <span className="max-sm:sr-only">{t.lender.landing}</span>
           </Link>
         </nav>
         <LangToggle tone="night" />

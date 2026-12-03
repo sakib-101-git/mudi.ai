@@ -50,7 +50,7 @@ export default function Onboarding() {
             {step === 1 && (
               <div className="space-y-5">
                 <div>
-                  <h2 className="text-3xl leading-tight text-ink">{t.onboarding.shopTitle}</h2>
+                  <h1 className="text-3xl leading-tight text-ink">{t.onboarding.shopTitle}</h1>
                   <p className="mt-1 text-ink-soft">{t.onboarding.shopBody}</p>
                 </div>
                 <div className="slip ledger-margin space-y-4 p-4 pl-12 [--margin:2rem]">
@@ -66,7 +66,7 @@ export default function Onboarding() {
               <div className="space-y-5">
                 <OfflineIllustration className="mx-auto w-full max-w-xs" />
                 <div>
-                  <h2 className="text-3xl leading-tight text-ink">{t.onboarding.offlineTitle}</h2>
+                  <h1 className="text-3xl leading-tight text-ink">{t.onboarding.offlineTitle}</h1>
                   <p className="mt-1 text-ink-soft">{t.onboarding.offlineBody}</p>
                 </div>
                 <ul className="space-y-2.5">

@@ -1,6 +1,7 @@
 /** Lender dashboard ("night ledger") copy. The lender itself is fictional. */
 export const lenderBn = {
   pageTitle: 'আবেদনকারী',
+  summaryLabel: 'সারসংক্ষেপ ও স্কোরের স্তর',
   sample: 'কাল্পনিক ঋণদাতা · নমুনা তথ্য',
   officer: 'ঋণ কর্মকর্তা: {name}',
   shopApp: 'দোকানির অ্যাপ',
@@ -60,6 +61,7 @@ export type LenderDict = typeof lenderBn
 
 export const lenderEn: LenderDict = {
   pageTitle: 'Applicants',
+  summaryLabel: 'Summary and score bands',
   sample: 'Fictional lender · sample data',
   officer: 'Loan officer: {name}',
   shopApp: 'Shopkeeper app',

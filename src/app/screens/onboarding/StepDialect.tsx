@@ -22,7 +22,7 @@ export function StepDialect() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-3xl leading-tight text-ink">{t.onboarding.langTitle}</h2>
+        <h1 className="text-3xl leading-tight text-ink">{t.onboarding.langTitle}</h1>
         <p className="mt-1 text-ink-soft">{t.onboarding.langBody}</p>
       </div>
       <div className="flex items-center justify-between rounded-card bg-paper-2/70 px-4 py-2.5">
