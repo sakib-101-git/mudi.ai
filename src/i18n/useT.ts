@@ -8,6 +8,7 @@ import {
   formatNumber,
   formatPercent,
   formatTime,
+  formatTimeStacked,
 } from '../lib/format'
 import { bn, type Dict } from './bn'
 import { en } from './en'
@@ -37,6 +38,7 @@ export function useT() {
       pct: (fraction: number) => formatPercent(fraction, lang),
       date: (iso: ISODate, style?: 'short' | 'long' | 'weekday') => formatDate(iso, lang, style),
       time: (dt: ISODateTime) => formatTime(dt, lang),
+      timeStacked: (dt: ISODateTime) => formatTimeStacked(dt, lang),
       f: (template: string, values: Record<string, string | number>) =>
         fill(
           template,

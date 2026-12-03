@@ -47,6 +47,51 @@ export const bn = {
     dhakaiya: 'ঢাকাইয়া',
     chatgaiya: 'চাটগাঁইয়া',
   },
+  stamp: {
+    paid: 'পরিশোধিত',
+    risk: 'ঝুঁকি',
+    expiring: 'মেয়াদ শেষ হচ্ছে',
+    new: 'নতুন',
+    saved: 'খাতায় উঠল',
+    stock: 'স্টকে উঠল',
+  },
+  risk: {
+    low: 'কম ঝুঁকি',
+    medium: 'মাঝারি ঝুঁকি',
+    high: 'বেশি ঝুঁকি',
+  },
+  ageing: {
+    all: 'সব',
+    '0-30': '০–৩০ দিন',
+    '31-60': '৩১–৬০ দিন',
+    '60+': '৬০+ দিন',
+  },
+  band: {
+    building: 'গড়ে উঠছে',
+    fair: 'মোটামুটি',
+    good: 'ভালো',
+    strong: 'খুব ভালো',
+  },
+  mic: {
+    idle: 'বলতে চাপুন',
+    listening: 'শুনছি… বলুন',
+    processing: 'বুঝে নিচ্ছি…',
+  },
+  meter: {
+    completeness: 'তথ্যের পূর্ণতা',
+  },
+  gauge: {
+    outOf: '{max}-এর মধ্যে',
+    label: 'ভরসা স্কোর {value}, {max}-এর মধ্যে, {band}',
+  },
+  chart: {
+    salaryWeek: 'বেতনের সপ্তাহ',
+    missing: 'লেখা হয়নি',
+    summary: '{n} দিনের বিক্রি, সর্বোচ্চ {max}',
+  },
+  device: {
+    frameLabel: 'ফোনের পর্দায় মুদি.এআই অ্যাপ',
+  },
   nav: {
     home: 'হোম',
     baki: 'বাকি',

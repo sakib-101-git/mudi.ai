@@ -49,6 +49,51 @@ export const en: Dict = {
     dhakaiya: 'Dhakaiya',
     chatgaiya: 'Chittagonian',
   },
+  stamp: {
+    paid: 'Paid',
+    risk: 'Risk',
+    expiring: 'Expiring',
+    new: 'New',
+    saved: 'Saved',
+    stock: 'In stock',
+  },
+  risk: {
+    low: 'Low risk',
+    medium: 'Medium risk',
+    high: 'High risk',
+  },
+  ageing: {
+    all: 'All',
+    '0-30': '0–30 days',
+    '31-60': '31–60 days',
+    '60+': '60+ days',
+  },
+  band: {
+    building: 'Building',
+    fair: 'Fair',
+    good: 'Good',
+    strong: 'Strong',
+  },
+  mic: {
+    idle: 'Tap to speak',
+    listening: 'Listening… go ahead',
+    processing: 'Understanding…',
+  },
+  meter: {
+    completeness: 'Data completeness',
+  },
+  gauge: {
+    outOf: 'out of {max}',
+    label: 'Bhorsha Score {value} out of {max}, {band}',
+  },
+  chart: {
+    salaryWeek: 'Salary week',
+    missing: 'Not recorded',
+    summary: '{n} days of sales, highest {max}',
+  },
+  device: {
+    frameLabel: 'The Mudi.ai app on a phone screen',
+  },
   nav: {
     home: 'Home',
     baki: 'Baki',

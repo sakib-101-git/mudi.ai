@@ -83,6 +83,12 @@ export function formatTime(dt: ISODateTime, lang: Lang): string {
   return `${period} ${formatNumber(h12, lang)}:${mm}`
 }
 
+/** Two-line time for ledger margins: ["সন্ধ্যা", "৬:৩২"] / ["6:32", "pm"]. */
+export function formatTimeStacked(dt: ISODateTime, lang: Lang): string {
+  const [a, b] = formatTime(dt, lang).split(' ')
+  return `${a}\n${b}`
+}
+
 /** Replace {name} placeholders. */
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`))
