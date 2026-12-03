@@ -7,8 +7,6 @@ import { DEMO_DATE } from '../../lib/dates'
 import { stagger, rise } from '../../lib/motion'
 import { useT } from '../../i18n/useT'
 import { useApp } from '../state'
-import { useFirstVisit } from '../useFirstVisit'
-import { ScreenSkeleton } from '../components/ScreenSkeleton'
 import { Section } from '../components/Section'
 import { AlertsStrip } from './home/AlertsStrip'
 import { HomeHero } from './home/HomeHero'
@@ -18,9 +16,8 @@ import { Shortcuts } from './home/Shortcuts'
 export default function Home() {
   const { t, l, f, date, timeStacked } = useT()
   const { entries, lastAddedId } = useApp()
-  const loading = useFirstVisit('home')
-
-  if (loading) return <ScreenSkeleton />
+  // No simulated loading here: Home is the first screen people see, and nothing is fetched. The real
+  // wait (the lazy route chunk) already shows ScreenSkeleton through the Suspense fallback in AppShell.
 
   return (
     <motion.div variants={stagger(0.06)} initial="hidden" animate="show" className="space-y-6 px-4 pt-4 pb-8">
