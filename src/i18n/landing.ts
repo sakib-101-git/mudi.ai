@@ -92,7 +92,6 @@ export const landingBn = {
   team: {
     kicker: 'দল',
     title: 'যারা বানাচ্ছেন',
-    pending: 'নাম ও ভূমিকা জমা দেওয়ার আগে যোগ করা হবে',
   },
   footer: {
     tagline: 'পাড়ার দোকানের খাতা, দোকানির নিজের ভাষায়।',
@@ -195,7 +194,6 @@ export const landingEn: LandingDict = {
   team: {
     kicker: 'Team',
     title: 'Who is building it',
-    pending: 'Names and roles will be added before submission',
   },
   footer: {
     tagline: "The neighbourhood shop's khata, in the shopkeeper's own words.",

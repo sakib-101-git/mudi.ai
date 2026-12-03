@@ -1,11 +1,10 @@
 import { motion } from 'motion/react'
-import { UserCircleDashed } from '@phosphor-icons/react'
-import { team } from '../data/team'
+import { initials, team, teamInfo } from '../data/team'
 import { useT } from '../i18n/useT'
 import { rise } from '../lib/motion'
 import { LandingSection } from './Section'
 
-/** Roadmap as ledger entries down a red margin, then the team (placeholders until names are confirmed). */
+/** Roadmap as ledger entries down a red margin, then the team. */
 export function Roadmap() {
   const { t, l } = useT()
   const r = t.landing.roadmap
@@ -35,18 +34,22 @@ export function Roadmap() {
       <motion.div variants={rise} className="mt-16">
         <p className="caps text-sm font-semibold text-lal">{tm.kicker}</p>
         <h3 className="mt-2 font-head text-3xl text-ink">{tm.title}</h3>
+        <p className="mt-2 text-ink-soft">
+          <span lang="en" className="font-semibold text-lal-deep">{teamInfo.name}</span> · {l(teamInfo.university)} · {l(teamInfo.department)}
+        </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {team.map((m, i) => (
-            <li key={i} className="flex items-center gap-3 rounded-card border-2 border-dashed border-paper-line bg-paper-2/50 p-4">
-              <UserCircleDashed size={40} weight="duotone" className="shrink-0 text-ink-soft" aria-hidden="true" />
-              <span>
-                <span className="block font-semibold text-ink">{l(m.name)}</span>
+          {team.map((m) => (
+            <li key={m.name} className="slip flex items-center gap-3 p-4">
+              <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-lal text-paper">
+                <span className="font-display text-xl italic">{initials(m.name)}</span>
+              </span>
+              <span className="min-w-0">
+                <span lang="en" className="block font-semibold text-ink">{m.name}</span>
                 <span className="block text-sm text-ink-soft">{l(m.role)}</span>
               </span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-ink-soft">{tm.pending}</p>
       </motion.div>
     </LandingSection>
   )

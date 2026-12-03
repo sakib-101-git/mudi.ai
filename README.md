@@ -117,14 +117,14 @@ Described in words only: this repository contains no backend or AI code during R
 
 ## Team
 
-<!-- TODO(team): replace with real names and roles before submission (2–4 members); also update src/data/team.ts -->
+**INNOVxSaaS** · East Delta University · Department of CSE
 
 | Name | Role |
 |---|---|
-| [Member 1] | [Role] |
-| [Member 2] | [Role] |
-| [Member 3] | [Role] |
-| [Member 4] | [Role] |
+| Masnoon Mohammad Tahseen Islam | Team Lead · Product & Pitch |
+| Syed Nazmus Sakib | Frontend & UX |
+| Muhammad Asir Hossain Chowdhury | ML · Bangla Speech & NLP |
+| S.M Gazi Salauddin Chowdhury | ML · Credit Scoring & Forecasting |
 
 ## Pending review before submission
 
@@ -139,7 +139,7 @@ by a native speaker on the team before submission:
 
 The standard Bangla sample ("রহিমকে দুইশো টাকা বাকি দিলাম, দুই কেজি চাল") is not a dialect line.
 
-**Team names and roles** in the table above and in `src/data/team.ts`, and the **live mockup link** at the top.
+**Live mockup link** at the top.
 
 ## Run it locally
 
