@@ -93,6 +93,13 @@ export const landingBn = {
     kicker: 'দল',
     title: 'যারা বানাচ্ছেন',
   },
+  notFound: {
+    title: 'এই পাতাটা খাতায় নেই',
+    body: 'ঠিকানাটা হয়তো ভুল, বা পাতাটা ছিঁড়ে গেছে। চলুন খাতার শুরুতে ফিরি।',
+    stamp: 'পাওয়া যায়নি',
+    app: 'অ্যাপ খুলুন',
+    home: 'প্রথম পাতায় ফিরুন',
+  },
   footer: {
     tagline: 'পাড়ার দোকানের খাতা, দোকানির নিজের ভাষায়।',
     fictional: 'সব নাম, দোকান ও ঋণদাতা কাল্পনিক।',
@@ -194,6 +201,13 @@ export const landingEn: LandingDict = {
   team: {
     kicker: 'Team',
     title: 'Who is building it',
+  },
+  notFound: {
+    title: 'This page is not in the khata',
+    body: 'The address may be wrong, or the page was torn out. Let’s go back to the start of the book.',
+    stamp: 'Not found',
+    app: 'Open the app',
+    home: 'Back to the home page',
   },
   footer: {
     tagline: "The neighbourhood shop's khata, in the shopkeeper's own words.",

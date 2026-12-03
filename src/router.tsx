@@ -5,6 +5,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import LandingPage from './landing/LandingPage'
 
 const KitPage = lazy(() => import('./kit/KitPage'))
+const NotFound = lazy(() => import('./landing/NotFound'))
 const LenderPage = lazy(() => import('./lender/LenderPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
 const Onboarding = lazy(() => import('./app/screens/Onboarding'))
@@ -61,4 +62,5 @@ export const router = createBrowserRouter([
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
   },
+  { path: '*', element: page(NotFound) },
 ])
