@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 're
 import { createBrowserRouter, Navigate } from 'react-router'
 
 const KitPage = lazy(() => import('./kit/KitPage'))
+const LenderPage = lazy(() => import('./lender/LenderPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
 const Onboarding = lazy(() => import('./app/screens/Onboarding'))
 const Home = lazy(() => import('./app/screens/Home'))
@@ -37,6 +38,7 @@ function AppIndex() {
 export const router = createBrowserRouter([
   { path: '/', element: page(KitPage) },
   { path: '/kit', element: page(KitPage) },
+  { path: '/lender', element: page(LenderPage) },
   {
     path: '/app',
     element: page(AppLayout),

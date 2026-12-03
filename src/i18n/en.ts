@@ -1,4 +1,5 @@
 import type { Dict } from './bn'
+import { lenderEn } from './lender'
 import { stageEn } from './stage'
 
 /** English UI copy (for judges). Must mirror the shape of bn.ts. */
@@ -334,4 +335,5 @@ export const en: Dict = {
     main: 'Main menu',
   },
   stage: stageEn,
+  lender: lenderEn,
 }

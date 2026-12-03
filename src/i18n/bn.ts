@@ -1,3 +1,4 @@
+import { lenderBn } from './lender'
 import { stageBn } from './stage'
 
 /** Bangla UI copy (default language). Placeholders use {name} and are filled with `fill()`. */
@@ -333,6 +334,7 @@ export const bn = {
     main: 'প্রধান মেনু',
   },
   stage: stageBn,
+  lender: lenderBn,
 }
 
 export type Dict = typeof bn
