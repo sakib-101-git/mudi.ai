@@ -6,6 +6,7 @@ import { bn } from '../i18n/bn'
 import { en } from '../i18n/en'
 import { useT } from '../i18n/useT'
 import { rise, stagger } from '../lib/motion'
+import { useReveal } from '../lib/useReveal'
 import { HeroCollage } from './HeroCollage'
 
 /** The tagline leads in the reader's language; the other language sits beneath it, so both are always present. */
@@ -15,11 +16,13 @@ export function Hero() {
   // "Your khata, in your voice." → the second clause is set in italic red.
   const [lead, ...rest] = en.brand.tagline.split(', ')
   const emphasis = rest.join(', ')
+  const collage = useReveal('0px')
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
       <FloralCorner corner="tl" className="pointer-events-none absolute -top-4 -left-4 hidden w-52 opacity-80 xl:block" />
       {/* initial={false}: the headline and CTAs are in the prerendered HTML and paint immediately
-          (they are the largest contentful paint); only the collage animates in. */}
+          (they are the largest contentful paint). The collage animates in only on a client render;
+          in the prerendered HTML it is visible from the first paint (useReveal). */}
       <motion.div
         variants={stagger(0.07, 0.05)}
         initial={false}
@@ -61,7 +64,7 @@ export function Hero() {
           </motion.div>
           <motion.p variants={rise} className="mt-5 text-sm text-ink-soft">{h.dialects}</motion.p>
         </div>
-        <motion.div variants={stagger(0.12, 0.1)} initial="hidden" animate="show">
+        <motion.div variants={stagger(0.12, 0.1)} {...collage}>
           <motion.div variants={rise}>
             <HeroCollage />
           </motion.div>
