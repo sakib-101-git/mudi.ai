@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ---------- Tailwind theme mapped onto Lal Khata tokens ---------- */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-blue: var(--ink-blue);
+  --color-lal: var(--lal);
+  --color-lal-deep: var(--lal-deep);
+  --color-sindoor: var(--sindoor);
+  --color-haldi: var(--haldi);
+  --color-kochu: var(--kochu);
+  --color-teal: var(--teal);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-text: var(--night-text);
+  --color-night-soft: var(--night-soft);
+  --color-haldi-ink: var(--haldi-ink);
+  --color-teal-ink: var(--teal-ink);
+  --color-lal-night: var(--lal-night);
+  --color-kochu-night: var(--kochu-night);
+  --color-teal-night: var(--teal-night);
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Font roles (CLAUDE.md §5). Every stack falls back to Anek Bangla for ৳ and Bangla digits. */
+  --font-bn-display: "Tiro Bangla", "Anek Bangla Variable", serif;
+  --font-bn: "Anek Bangla Variable", "Tiro Bangla", sans-serif;
+  --font-display: "Instrument Serif", "Tiro Bangla", serif;
+  --font-ui: "Bricolage Grotesque Variable", "Anek Bangla Variable", sans-serif;
+  --font-figures: "Spline Sans Mono Variable", "Anek Bangla Variable", monospace;
+  /* Language-adaptive roles: switch with <html lang> */
+  --font-head: var(--ff-head);
+  --font-body: var(--ff-body);
+  --font-sans: var(--ff-body);
+  --font-serif: var(--ff-head);
+  --font-mono: var(--font-figures);
+
+  /* Type scale: Bangla runs ~8% larger at the same role (--ts) */
+  --text-xs: calc(0.75rem * var(--ts));
+  --text-xs--line-height: var(--lh-body);
+  --text-sm: calc(0.875rem * var(--ts));
+  --text-sm--line-height: var(--lh-body);
+  --text-base: calc(1rem * var(--ts));
+  --text-base--line-height: var(--lh-body);
+  --text-lg: calc(1.125rem * var(--ts));
+  --text-lg--line-height: var(--lh-body);
+  --text-xl: calc(1.25rem * var(--ts));
+  --text-xl--line-height: var(--lh-snug);
+  --text-2xl: calc(1.5rem * var(--ts));
+  --text-2xl--line-height: var(--lh-snug);
+  --text-3xl: calc(1.875rem * var(--ts));
+  --text-3xl--line-height: var(--lh-display);
+  --text-4xl: calc(2.25rem * var(--ts));
+  --text-4xl--line-height: var(--lh-display);
+  --text-5xl: calc(3rem * var(--ts));
+  --text-5xl--line-height: var(--lh-display);
+  --text-6xl: calc(3.75rem * var(--ts));
+  --text-6xl--line-height: var(--lh-display);
+  --text-7xl: calc(4.5rem * var(--ts));
+  --text-7xl--line-height: var(--lh-display);
+
+  --radius-slip: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --radius-sheet: var(--radius-lg);
+  --shadow-slip: var(--shadow-card);
+  --shadow-lift: 0 2px 0 rgba(27,34,48,.08), 0 18px 40px -18px rgba(110,15,18,.45);
+
+  --ease-ink: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Derived tokens & language switches ---------- */
+:root {
+  --night-soft: #A9A291;      /* secondary text on night (AA on --night / --night-2) */
+  --haldi-ink: #7A4E00;       /* haldi family text colour that passes AA on paper */
+  --teal-ink: #0A6664;        /* teal text on paper (AA); plain --teal is for icons/charts */
+  --lal-night: #E8796C;       /* due amounts on night (AA) */
+  --kochu-night: #7CC6A0;     /* positive values on night (AA) */
+  --teal-night: #4FC2BE;      /* info/links on night (AA) */
+  --ts: 1;
+  --lh-body: 1.5;
+  --lh-snug: 1.3;
+  --lh-display: 1.1;
+  --ff-head: "Instrument Serif", "Tiro Bangla", serif;
+  --ff-body: "Bricolage Grotesque Variable", "Anek Bangla Variable", sans-serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[lang="bn"] {
+  --ts: 1.08;
+  --lh-body: 1.65;
+  --lh-snug: 1.45;
+  --lh-display: 1.3;
+  --ff-head: "Tiro Bangla", "Anek Bangla Variable", serif;
+  --ff-body: "Anek Bangla Variable", "Tiro Bangla", sans-serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-synthesis: none;           /* Tiro Bangla & Instrument Serif have one weight: never fake bold */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: var(--text-base);
+    line-height: var(--lh-body);
+  }
+  h1, h2, h3 { font-family: var(--ff-head); font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--haldi);
+    border-radius: 6px;
+  }
+  .night :focus-visible { outline-color: var(--night); }
+  ::selection { background: color-mix(in srgb, var(--haldi) 45%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Signature utilities ---------- */
+
+/* Paper grain: fixed SVG noise at ~4% over the paper */
+@utility paper-grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: .045;
+    mix-blend-mode: multiply;
+  }
+}
+
+/* Faint warm vignette so large paper areas aren't flat */
+@utility paper-wash {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--haldi) 10%, transparent), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, color-mix(in srgb, var(--lal) 7%, transparent), transparent 60%);
+}
+
+/* Ledger backgrounds. Both utilities write the same composed background-image from two custom
+   properties, so `ledger-ruled ledger-margin` can be combined in any order. */
+@utility ledger-ruled {
+  --rules: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--rule, 2.5rem) - 1px),
+    var(--paper-line) calc(var(--rule, 2.5rem) - 1px),
+    var(--paper-line) var(--rule, 2.5rem)
+  );
+  background-image: var(--margin-lines, linear-gradient(transparent, transparent)), var(--rules);
+}
+
+/* The khata's double red margin line, placed at --margin (default 3.25rem) */
+@utility ledger-margin {
+  --margin-lines: linear-gradient(to right,
+      transparent calc(var(--margin, 3.25rem) - 4px),
+      color-mix(in srgb, var(--lal) 55%, transparent) calc(var(--margin, 3.25rem) - 4px),
+      color-mix(in srgb, var(--lal) 55%, transparent) calc(var(--margin, 3.25rem) - 3px),
+      transparent calc(var(--margin, 3.25rem) - 3px),
+      transparent var(--margin, 3.25rem),
+      color-mix(in srgb, var(--lal) 55%, transparent) var(--margin, 3.25rem),
+      color-mix(in srgb, var(--lal) 55%, transparent) calc(var(--margin, 3.25rem) + 1px),
+      transparent calc(var(--margin, 3.25rem) + 1px));
+  background-image: var(--margin-lines), var(--rules, linear-gradient(transparent, transparent));
+}
+
+/* Paper slip: inner hairline + warm shadow, no glass */
+@utility slip {
+  background-color: var(--paper-2);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--paper-line), inset 0 0 0 4px color-mix(in srgb, var(--paper) 60%, transparent), var(--shadow-card);
+}
+
+/* Night ledger theme for /lender */
+@utility night {
+  background-color: var(--night);
+  color: var(--night-text);
+  color-scheme: dark;
+}
+@utility night-grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: .07;
+    mix-blend-mode: screen;
+    filter: invert(1);
+  }
+}
+
+/* Latin-only small caps label. Bangla never gets tracking or case transforms (breaks conjuncts). */
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  :root[lang="bn"] & { text-transform: none; letter-spacing: 0; }
+}
+
+/* Ledger figures. Spline Sans Mono has no Bangla digits and its commas are monospace-wide, so in
+   Bangla mode figures use Anek Bangla (digits + commas from one font). Column alignment for Bangla
+   digits is handled by <Figure tabular> (fixed-width digit slots); neither Bangla font ships tnum. */
+@utility figures {
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  :root[lang="bn"] & {
+    font-family: "Anek Bangla Variable", "Spline Sans Mono Variable", sans-serif;
+    font-weight: 500;
+  }
+}
+.tdigit { display: inline-block; width: .68em; text-align: center; }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: .55; }
+  50% { transform: scale(1.18); opacity: 0; }
+}
+@keyframes scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(var(--scan-distance, 300px)); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes wave {
+  0%, 100% { transform: scaleY(.25); }
+  50% { transform: scaleY(1); }
+}

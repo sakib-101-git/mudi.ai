@@ -1,0 +1,27 @@
+/* Lal Khata design tokens — source of truth: CLAUDE.md §5. Do not edit values here without updating CLAUDE.md. */
+:root {
+  /* paper & ink */
+  --paper:        #F6EFE2;  /* warm ledger paper, main background */
+  --paper-2:      #EFE3CC;  /* cards, raised surfaces */
+  --paper-line:   #E2D3B6;  /* hairlines, ledger rules */
+  --ink:          #1B2230;  /* primary text */
+  --ink-soft:     #4A5263;  /* secondary text */
+  --ink-blue:     #23305E;  /* fountain-pen numbers in ledgers */
+
+  /* brand */
+  --lal:          #A61B1B;  /* khata red: brand, baki/due amounts */
+  --lal-deep:     #6E0F12;  /* cloth binding, headers, pressed states */
+  --sindoor:      #D9381E;  /* sharp accent: mic button, key CTAs */
+  --haldi:        #E9A426;  /* turmeric: warnings, highlights, festival */
+  --kochu:        #2F6B4F;  /* banana-leaf green: paid/joma, positive */
+  --teal:         #0F7C7A;  /* rickshaw teal: info, links, charts */
+
+  /* night ledger (lender) */
+  --night:        #12141B;
+  --night-2:      #1B1F2A;
+  --night-line:   #2A3040;
+  --night-text:   #EDE6D6;
+
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 26px;
+  --shadow-card: 0 1px 0 rgba(27,34,48,.06), 0 8px 24px -12px rgba(110,15,18,.25);
+}
