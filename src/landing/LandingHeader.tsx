@@ -10,9 +10,12 @@ export function LandingHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-paper-line bg-paper/95">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 md:px-6">
-        <a href="#top" className="flex items-baseline gap-2 rounded-slip">
-          <span className="font-display text-2xl text-lal-deep italic">Mudi.ai</span>
-          <span lang="bn" className="hidden font-bn-display text-base text-lal sm:inline">মুদি</span>
+        {/* min-h-11: a 44px touch target; the inner span keeps the two wordmarks on one baseline */}
+        <a href="#top" className="flex min-h-11 items-center rounded-slip">
+          <span className="flex items-baseline gap-2">
+            <span className="font-display text-2xl text-lal-deep italic">Mudi.ai</span>
+            <span lang="bn" className="hidden font-bn-display text-base text-lal sm:inline">মুদি</span>
+          </span>
         </a>
         <nav aria-label={t.landing.nav.label} className="hidden flex-1 justify-center lg:flex">
           <ul className="flex gap-1">

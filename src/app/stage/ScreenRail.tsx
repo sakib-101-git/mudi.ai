@@ -13,9 +13,11 @@ export function ScreenRail() {
   return (
     <nav aria-label={t.stage.railTitle} className="flex h-full min-h-0 flex-col">
       <div className="px-2">
-        <Link to="/" className="inline-flex items-baseline gap-2 rounded-slip">
-          <span className="font-display text-3xl text-lal-deep italic">Mudi.ai</span>
-          <span lang="bn" className="font-bn-display text-lg text-lal">মুদি</span>
+        <Link to="/" className="inline-flex min-h-11 items-center rounded-slip">
+          <span className="flex items-baseline gap-2">
+            <span className="font-display text-3xl text-lal-deep italic">Mudi.ai</span>
+            <span lang="bn" className="font-bn-display text-lg text-lal">মুদি</span>
+          </span>
         </Link>
         <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-haldi/25 px-2.5 py-0.5 text-xs font-semibold text-haldi-ink">
           <Flask size={13} weight="bold" aria-hidden="true" />
