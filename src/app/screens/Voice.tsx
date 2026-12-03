@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowDown, Info } from '@phosphor-icons/react'
+import { ArrowDown, Info, Receipt } from '@phosphor-icons/react'
+import { Button } from '../../components/Button'
 import { Chip } from '../../components/Chip'
 import { MicButton, type MicState } from '../../components/MicButton'
 import { getCustomer } from '../../data/customers'
@@ -10,10 +11,12 @@ import { useT } from '../../i18n/useT'
 import { useApp } from '../state'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { ConfirmSlip, type ConfirmedEntry } from './voice/ConfirmSlip'
+import { VoiceHelp } from './voice/VoiceHelp'
 
-type Phase = 'ready' | 'listening' | 'transcribing' | 'understood' | 'confirm' | 'saved'
+/** `dismissed`: the slip sheet was closed without saving; the transcript stays and the slip can be reopened. */
+type Phase = 'ready' | 'listening' | 'transcribing' | 'understood' | 'confirm' | 'dismissed' | 'saved'
 
-/** Scripted voice entry: listening → dialect words → normalised line → confirm slip → stamp. */
+/** Scripted voice entry: listening → dialect words → normalised line → confirm slip (bottom sheet) → stamp + SMS line. */
 export default function Voice() {
   const { t, l, f, money } = useT()
   const navigate = useNavigate()
@@ -21,6 +24,7 @@ export default function Voice() {
   const [scriptId, setScriptId] = useState(() => voiceScripts.find((s) => s.dialect === dialect)?.id ?? 'standard')
   const [phase, setPhase] = useState<Phase>('ready')
   const [shown, setShown] = useState(0)
+  const [saved, setSaved] = useState<ConfirmedEntry | null>(null)
   const script = voiceScripts.find((s) => s.id === scriptId) ?? voiceScripts[0]
   const words = script.heard.split(' ')
 
@@ -37,13 +41,16 @@ export default function Voice() {
 
   const start = () => {
     setShown(0)
+    setSaved(null)
     setPhase('listening')
   }
   const micState: MicState = phase === 'listening' ? 'listening' : phase === 'transcribing' || phase === 'understood' ? 'processing' : 'idle'
-  const busy = phase !== 'ready' && phase !== 'confirm'
+  const idle = phase === 'ready' || phase === 'confirm' || phase === 'dismissed'
+  const busy = !idle
 
   const confirm = (e: ConfirmedEntry) => {
     setPhase('saved')
+    setSaved(e)
     const c = e.customerId ? getCustomer(e.customerId) : undefined
     addEntry({
       type: e.type,
@@ -56,7 +63,7 @@ export default function Voice() {
     setTimeout(() => {
       showToast(f(t.voice.savedToast, { name: c ? l(c.name) : t.voice.walkIn, type: t.entryType[e.type], amount: money(e.amount) }))
       navigate('/app/home')
-    }, 1200)
+    }, 2600)
   }
 
   return (
@@ -75,9 +82,9 @@ export default function Voice() {
         </div>
 
         <div className="flex flex-col items-center gap-4 py-4">
-          <MicButton size="xl" state={micState} onClick={phase === 'ready' || phase === 'confirm' ? start : undefined} />
+          <MicButton size="xl" state={micState} onClick={idle ? start : undefined} />
           <p className="min-h-7 text-center font-semibold text-ink-soft" aria-live="polite">
-            {phase === 'ready' ? t.voice.prompt : t.mic[micState]}
+            {phase === 'ready' || phase === 'dismissed' ? t.voice.prompt : t.mic[micState]}
           </p>
         </div>
 
@@ -106,7 +113,7 @@ export default function Voice() {
                   <Info size={14} aria-hidden="true" /> {t.voice.unverified}
                 </p>
               )}
-              {(phase === 'understood' || phase === 'confirm' || phase === 'saved') && (
+              {(phase === 'understood' || phase === 'confirm' || phase === 'dismissed' || phase === 'saved') && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-t border-dashed border-paper-line pt-3">
                   <h3 className="flex items-center gap-1 font-body text-sm font-semibold text-ink-soft">
                     <ArrowDown size={14} weight="bold" aria-hidden="true" /> {t.voice.understood}
@@ -121,15 +128,27 @@ export default function Voice() {
           )}
         </AnimatePresence>
 
-        {(phase === 'confirm' || phase === 'saved') && (
-          <ConfirmSlip key={script.id} script={script} saved={phase === 'saved'} onConfirm={confirm} onRetry={start} />
+        {phase === 'dismissed' && (
+          <Button variant="secondary" block onClick={() => setPhase('confirm')} icon={<Receipt size={20} weight="duotone" aria-hidden="true" />}>
+            {t.voice.reopen}
+          </Button>
         )}
+
+        <VoiceHelp />
 
         <p className="flex gap-2 rounded-slip bg-teal/10 p-3 text-xs text-teal-ink">
           <Info size={16} className="shrink-0" aria-hidden="true" />
           {t.voice.demoNote}
         </p>
       </div>
+      <ConfirmSlip
+        open={phase === 'confirm' || phase === 'saved'}
+        script={script}
+        saved={saved}
+        onConfirm={confirm}
+        onRetry={start}
+        onClose={() => setPhase('dismissed')}
+      />
     </div>
   )
 }

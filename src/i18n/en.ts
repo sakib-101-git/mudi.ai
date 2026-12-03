@@ -174,6 +174,18 @@ export const en: Dict = {
     confirm: 'Yes, add it',
     retry: 'Say it again',
     savedToast: '{name}: {type} {amount} added',
+    smsSent: 'SMS sent to {name}',
+    smsBody: '{type} of {amount} recorded in your name. — {shop}',
+    noSms: 'Walk-in customer, no SMS needed',
+    smsSimulated: 'Simulation: no real SMS was sent.',
+    reopen: 'Open the slip again',
+    recent: 'Recent voice entries',
+    tipsTitle: 'How to say it',
+    tips: [
+      { title: 'Name, amount, then baki or joma', body: '“Rahim, two hundred taka baki” is all it needs.' },
+      { title: 'Add the item if you like', body: 'Say “2 kg rice” and the item goes on the slip too.' },
+      { title: 'Fix mistakes on the slip', body: 'Change the name, amount or type before it goes in the khata.' },
+    ],
   },
   baki: {
     title: 'Baki book',
