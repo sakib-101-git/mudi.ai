@@ -18,9 +18,11 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
       <FloralCorner corner="tl" className="pointer-events-none absolute -top-4 -left-4 hidden w-52 opacity-80 xl:block" />
+      {/* initial={false}: the headline and CTAs are in the prerendered HTML and paint immediately
+          (they are the largest contentful paint); only the collage animates in. */}
       <motion.div
         variants={stagger(0.07, 0.05)}
-        initial="hidden"
+        initial={false}
         animate="show"
         className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-6 pb-16 sm:pt-14 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-20 lg:pb-24"
       >
@@ -59,8 +61,10 @@ export function Hero() {
           </motion.div>
           <motion.p variants={rise} className="mt-5 text-sm text-ink-soft">{h.dialects}</motion.p>
         </div>
-        <motion.div variants={rise}>
-          <HeroCollage />
+        <motion.div variants={stagger(0.12, 0.1)} initial="hidden" animate="show">
+          <motion.div variants={rise}>
+            <HeroCollage />
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>

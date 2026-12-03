@@ -1,7 +1,9 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router'
+// The landing page is the entry point most visitors see, so it ships in the main bundle;
+// /app, /lender and /kit are split out and fetched only when visited.
+import LandingPage from './landing/LandingPage'
 
-const LandingPage = lazy(() => import('./landing/LandingPage'))
 const KitPage = lazy(() => import('./kit/KitPage'))
 const LenderPage = lazy(() => import('./lender/LenderPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
@@ -37,7 +39,7 @@ function AppIndex() {
 }
 
 export const router = createBrowserRouter([
-  { path: '/', element: page(LandingPage) },
+  { path: '/', element: <LandingPage /> },
   { path: '/kit', element: page(KitPage) },
   { path: '/lender', element: page(LenderPage) },
   {

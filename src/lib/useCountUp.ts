@@ -3,13 +3,14 @@ import { animate, useInView, useReducedMotion } from 'motion/react'
 
 /**
  * Counts from 0 to `target` the first time the element scrolls into view.
- * Jumps straight to the value when reduced motion is requested.
+ * Jumps straight to the value (as soon as it is in view) when reduced motion is requested.
  */
 export function useCountUp<T extends Element>(target: number, duration = 1.1) {
   const ref = useRef<T>(null)
   const inView = useInView(ref, { once: true, amount: 0.3 })
   const reduce = useReducedMotion()
-  const [value, setValue] = useState(reduce ? target : 0)
+  // Always start at 0 so the prerendered HTML and the first client render agree.
+  const [value, setValue] = useState(0)
 
   useEffect(() => {
     if (!inView) return

@@ -18,12 +18,15 @@ export function LangToggle({ tone = 'paper', className = '' }: LangToggleProps) 
       {(['bn', 'en'] as const).map((code) => (
         <button
           key={code}
+          lang={code}
           type="button"
           aria-pressed={lang === code}
           onClick={() => setLang(code)}
-          className={`min-h-10 min-w-12 rounded-full px-3 text-sm font-semibold transition-colors ${
-            code === 'bn' ? 'font-bn' : 'font-ui'
-          } ${lang === code ? active : 'hover:text-ink'}`}
+          // Both labels use Anek Bangla (it has Latin glyphs): on the Bangla page "EN" alone would
+          // otherwise download a second font before first paint.
+          className={`min-h-10 min-w-12 rounded-full px-3 font-bn text-sm font-semibold transition-colors ${
+            lang === code ? active : 'hover:text-ink'
+          }`}
         >
           {code === 'bn' ? 'বাংলা' : 'EN'}
         </button>

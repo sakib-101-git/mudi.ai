@@ -12,14 +12,15 @@ import { LandingSection } from './Section'
 const STOPS: ScreenKey[] = ['home', 'voice', 'baki', 'scan', 'stock', 'forecast', 'score']
 const FRAME_W = 390 + 24
 
+/** Measured after mount (the landing page is prerendered, and there is no window at build time). */
 function usePhoneScale(wide: boolean) {
-  const calc = () => (wide ? 0.78 : Math.min(0.8, (window.innerWidth - 40) / FRAME_W))
-  const [scale, setScale] = useState(calc)
+  const [scale, setScale] = useState(0.78)
   useEffect(() => {
-    const onResize = () => setScale(calc())
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  })
+    const calc = () => setScale(wide ? 0.78 : Math.min(0.8, (window.innerWidth - 40) / FRAME_W))
+    calc()
+    window.addEventListener('resize', calc)
+    return () => window.removeEventListener('resize', calc)
+  }, [wide])
   return scale
 }
 

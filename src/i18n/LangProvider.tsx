@@ -14,8 +14,9 @@ function initialLang(): Lang {
   return 'bn'
 }
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(initialLang)
+/** `initial` is only passed by the build-time prerender (there is no localStorage in Node). */
+export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLang] = useState<Lang>(() => initial ?? initialLang())
 
   useEffect(() => {
     document.documentElement.lang = lang
