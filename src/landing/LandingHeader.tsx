@@ -3,7 +3,7 @@ import { ButtonLink } from '../components/Button'
 import { LangToggle } from '../components/LangToggle'
 import { useT } from '../i18n/useT'
 
-const SECTIONS = ['story', 'how', 'tour', 'score', 'lender', 'roadmap'] as const
+const SECTIONS = ['story', 'how', 'tour', 'score', 'lender', 'model', 'faq', 'roadmap'] as const
 
 export function LandingHeader() {
   const { t } = useT()

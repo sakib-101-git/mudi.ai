@@ -2,7 +2,7 @@
 export const BUILT_FOR = 'Built for Aethermind 2026 – https://aethermind.bracucc.org/'
 
 export const landingBn = {
-  nav: { label: 'পাতার অংশ', story: 'সমস্যা', how: 'কীভাবে', tour: 'স্ক্রিন', score: 'ভরসা স্কোর', lender: 'ঋণদাতা', roadmap: 'রোডম্যাপ' },
+  nav: { label: 'পাতার অংশ', story: 'সমস্যা', how: 'কীভাবে', tour: 'স্ক্রিন', score: 'ভরসা স্কোর', lender: 'ঋণদাতা', model: 'আয়', faq: 'প্রশ্ন', roadmap: 'রোডম্যাপ' },
   openApp: 'অ্যাপ খুলুন',
   hero: {
     kicker: 'পাড়ার মুদি দোকানের ডিজিটাল খাতা',
@@ -93,6 +93,61 @@ export const landingBn = {
     kicker: 'দল',
     title: 'যারা বানাচ্ছেন',
   },
+  video: {
+    kicker: 'ডেমো ভিডিও',
+    title: 'দুই মিনিটে মুদি.এআই',
+    soon: 'ভিডিও শিগগির আসছে',
+    body: 'একজন দোকানি কণ্ঠে বাকি লিখছেন, মেমো স্ক্যান করছেন, তারপর ঋণদাতাকে স্কোর দেখাচ্ছেন। ততক্ষণ উপরের ফোনে নিজেই চালিয়ে দেখুন।',
+  },
+  why: {
+    kicker: 'কেন মুদি.এআই',
+    title: 'যা আগে থেকেই আছে, আর আমরা কোথায় আলাদা',
+    body: 'বাংলাদেশে ভালো ডিজিটাল খাতা অ্যাপ আগে থেকেই আছে, লাখো দোকানি সেগুলো ব্যবহার করেন। আমরা সেগুলোর জায়গা নিতে চাই না; আমাদের বাজি তিনটা জিনিসে।',
+    theirsTitle: 'তাদের প্রকাশ্য পাতায় যা লেখা',
+    apps: [
+      { name: 'TallyKhata', points: ['বাংলায় বাকি, বিক্রি ও খরচের খাতা', 'নেট ছাড়াও খাতা চলে', 'ক্রেতাকে তাগাদা বার্তা পাঠানো', 'TallyPay ওয়ালেট ও একটা কিউআর দিয়ে টাকা নেওয়া'] },
+      { name: 'Hishabee', points: ['বিক্রির পিওএস, স্টক, খরচ ও লাভের হিসাব', 'পুরো অ্যাপ বাংলায়, নেট ছাড়াও চলে', 'ডিজিটাল খাতা ও স্বয়ংক্রিয় তাগাদা', 'অংশীদার ব্যাংকের মাধ্যমে অ্যাপের ভেতরে স্টক-ঋণ'] },
+    ],
+    oursTitle: 'মুদি.এআই যেখানে আলাদা হতে চায়',
+    ours: [
+      { title: 'কণ্ঠই প্রথম, নিজের টানে', body: 'টাইপ বা পড়ার দক্ষতা ছাড়াই প্রমিত, ঢাকাইয়া বা চাটগাঁইয়া টানে বলে হিসাব। প্রতিটি এন্ট্রি খাতায় ওঠার আগে নিশ্চিত করার স্লিপ।' },
+      { title: 'কারণসহ স্কোর, যেকোনো ঋণদাতার জন্য', body: 'ভরসা স্কোরের প্রতিটি পয়েন্টের কারণ দোকানি নিজে দেখেন, আর নিজের সম্মতিতে, নির্দিষ্ট সময়ের জন্য, যেকোনো ঋণদাতাকে দেখান।' },
+      { title: 'মেয়াদ আর উৎসবের আগাম সতর্কতা', body: 'মেয়াদ পেরোনোর আগে ছাড়ের পরামর্শ, বেতনের সপ্তাহ ও রমজানের আগে কী কতটা তুলবেন তার অনুমান।' },
+    ],
+    note: 'দুটি অ্যাপের তথ্য তাদের নিজেদের ওয়েবসাইট ও সংবাদমাধ্যমের প্রকাশ্য লেখা থেকে নেওয়া (ডিসেম্বর ২০২৬)। ওরা চালু পণ্য, আসল ব্যবহারকারী আছে; মুদি.এআই এখনো প্রোটোটাইপ। নাম শুধু তুলনার জন্য, কোনো সম্পর্ক নেই।',
+  },
+  model: {
+    kicker: 'আয়ের মডেল',
+    title: 'দোকানির জন্য বিনা মূল্যে, খরচ দেয় ঋণদাতা',
+    body: 'যে পক্ষ ঝুঁকি কমিয়ে লাভবান হয়, সে-ই টাকা দেয়। দাম ঠিক হবে পাইলটে, ঋণদাতা অংশীদারের সঙ্গে আলোচনা করে।',
+    payers: [
+      { who: 'দোকানি', what: 'মূল খাতা বিনা মূল্যে', body: 'কণ্ঠে হিসাব, বাকি, তাগাদা, স্টক, মেয়াদ আর ভরসা স্কোর দেখা: দোকানির কোনো খরচ নেই।', tag: 'বিনা মূল্যে' },
+      { who: 'ঋণদাতা', what: 'সম্মতির প্রতিটি রিপোর্টে ফি', body: 'দোকানি স্কোর শেয়ার করলে ঋণদাতা কারণসহ সারাংশ রিপোর্ট পান; প্রতিটি রিপোর্টের জন্য একটা ফি।', tag: 'প্রতি রিপোর্ট' },
+      { who: 'ক্ষুদ্রঋণ প্রতিষ্ঠান', what: 'ড্যাশবোর্ড সাবস্ক্রিপশন', body: 'শাখা ও লোন অফিসারদের জন্য আবেদনকারীর তালিকা, স্কোরের ধাপ আর পোর্টফোলিও দেখার ড্যাশবোর্ড, মাসিক সাবস্ক্রিপশনে।', tag: 'SaaS' },
+    ],
+  },
+  // TODO(research): real, consented interview quotes go in src/landing/Validation.tsx; never invent them.
+  validation: {
+    kicker: 'যাচাই',
+    title: 'দোকানি আর লোন অফিসাররা কী বলছেন',
+    body: 'এখানে শুধু আসল সাক্ষাৎকারের কথা থাকবে, বলার মানুষের অনুমতি নিয়ে। বানানো উদ্ধৃতি বা সংখ্যা আমরা দেখাব না।',
+    pending: 'সাক্ষাৎকারের উদ্ধৃতি এখনো যোগ হয়নি',
+    slots: ['মুদি দোকানি', 'মুদি দোকানি', 'লোন অফিসার'],
+    askTitle: 'যা জানতে চাইছি',
+    asks: ['বাকি এখন কীভাবে লেখেন, কতটা হারিয়ে যায়?', 'কণ্ঠে বলে হিসাব রাখতে ভরসা পাবেন কি?', 'ঋণ নিতে গিয়ে কোন কাগজ সবচেয়ে বড় বাধা?', 'লোন অফিসার কোন তথ্য দেখলে আস্থা পান?'],
+  },
+  faq: {
+    kicker: 'প্রশ্ন ও উত্তর',
+    title: 'যা সবাই জানতে চান',
+    items: [
+      { q: 'আমার খাতার তথ্য কে দেখতে পায়?', a: 'শুধু আপনি। খাতা আপনার ফোনে থাকে। আপনি চাইলে ঋণদাতাকে স্কোর আর সারাংশ দেখাতে পারেন, কোন তথ্য দেখাবেন তা বেছে নিয়ে, ৭, ৩০ বা ৯০ দিনের জন্য। আলাদা আলাদা লেনদেন কখনো শেয়ার হয় না।' },
+      { q: 'নেট না থাকলে চলবে?', a: 'পরিকল্পনা হলো অফলাইন-প্রথম অ্যাপ: এন্ট্রি ফোনেই জমা থাকবে, কণ্ঠ বোঝার মডেলও ফোনে চলবে, নেট এলে ব্যাকআপ হবে। এই প্রোটোটাইপ পুরোটাই ব্রাউজারে চলে, কোনো তথ্য কোথাও যায় না।' },
+      { q: 'খরচ কত?', a: 'দোকানির জন্য মূল খাতা বিনা মূল্যে। খরচ দেবে ঋণদাতা ও ক্ষুদ্রঋণ প্রতিষ্ঠান, রিপোর্ট ফি আর ড্যাশবোর্ড সাবস্ক্রিপশনে।' },
+      { q: 'কণ্ঠ ভুল বুঝলে?', a: 'প্রতিটি এন্ট্রি খাতায় ওঠার আগে একটা স্লিপে দেখায়; নাম, টাকা বা ধরন সেখানেই ঠিক করা যায়। এই প্রোটোটাইপে আগে থেকে লেখা বাক্য চলে, তাই নির্ভুলতার কোনো দাবি আমরা এখন করছি না; পাইলটে স্থানীয় বক্তাদের দিয়ে মাপা হবে।' },
+      { q: 'স্কোর কি ঋণের সিদ্ধান্ত নেয়?', a: 'না। স্কোর কারণসহ একটা সহায়ক তথ্য; ঋণের সিদ্ধান্ত নেন ঋণদাতা, নিজের নিয়মে।' },
+      { q: 'তথ্যের মালিক কে?', a: 'দোকানি। খাতা নামিয়ে রাখা, মুছে ফেলা আর শেয়ার বন্ধ করা যেকোনো সময় দোকানির হাতে থাকবে।' },
+    ],
+  },
   notFound: {
     title: 'এই পাতাটা খাতায় নেই',
     body: 'ঠিকানাটা হয়তো ভুল, বা পাতাটা ছিঁড়ে গেছে। চলুন খাতার শুরুতে ফিরি।',
@@ -111,7 +166,7 @@ export const landingBn = {
 export type LandingDict = typeof landingBn
 
 export const landingEn: LandingDict = {
-  nav: { label: 'Page sections', story: 'Problem', how: 'How', tour: 'Screens', score: 'Bhorsha Score', lender: 'Lenders', roadmap: 'Roadmap' },
+  nav: { label: 'Page sections', story: 'Problem', how: 'How', tour: 'Screens', score: 'Bhorsha Score', lender: 'Lenders', model: 'Model', faq: 'FAQ', roadmap: 'Roadmap' },
   openApp: 'Open the app',
   hero: {
     kicker: 'A digital khata for the neighbourhood grocery shop',
@@ -201,6 +256,60 @@ export const landingEn: LandingDict = {
   team: {
     kicker: 'Team',
     title: 'Who is building it',
+  },
+  video: {
+    kicker: 'Demo video',
+    title: 'Mudi.ai in two minutes',
+    soon: 'Video coming soon',
+    body: 'A shopkeeper speaks a baki entry, scans a memo, then shares the score with a lender. Until then, try it yourself on the phone above.',
+  },
+  why: {
+    kicker: 'Why Mudi.ai',
+    title: 'What already exists, and where we are different',
+    body: 'Bangladesh already has good digital khata apps, used by many shopkeepers. We are not trying to replace them; our bet is on three things.',
+    theirsTitle: 'What their public pages say',
+    apps: [
+      { name: 'TallyKhata', points: ['Bangla khata for baki, sales and expenses', 'Works without internet', 'Sends tagada (reminder) messages to customers', 'TallyPay wallet; take payments with one QR code'] },
+      { name: 'Hishabee', points: ['POS sales, stock, expense and profit tracking', 'Whole app in Bangla; works offline', 'Digital ledger with automated reminders', 'In-app stock financing through a partner bank'] },
+    ],
+    oursTitle: 'Where Mudi.ai aims to be different',
+    ours: [
+      { title: 'Voice first, in your own dialect', body: 'Entries by speaking Standard, Dhakaiya or Chittagonian Bangla, with no typing or reading needed. Every entry shows a confirm slip before it is saved.' },
+      { title: 'An explained score, for any lender', body: 'The shopkeeper sees the reason behind every Bhorsha Score point, and shares it with any lender, by consent, for a set time.' },
+      { title: 'Early warnings for expiry and festivals', body: 'Discount suggestions before products expire, and how much to stock before salary week and Ramadan.' },
+    ],
+    note: 'Details for both apps come from their own websites and press coverage (December 2026). They are live products with real users; Mudi.ai is still a prototype. Names are used for comparison only; there is no affiliation.',
+  },
+  model: {
+    kicker: 'Business model',
+    title: 'Free for the shopkeeper, paid for by lenders',
+    body: 'Whoever gains from lower risk pays. Prices will be set during the pilot, together with a lending partner.',
+    payers: [
+      { who: 'Shopkeepers', what: 'Free core khata', body: 'Voice entries, baki, reminders, stock, expiry and their own Bhorsha Score: no cost to the shop.', tag: 'Free' },
+      { who: 'Lenders', what: 'Fee per consented report', body: 'When a shopkeeper shares their score, the lender gets an explained summary report, charged per report.', tag: 'Per report' },
+      { who: 'Microfinance institutions', what: 'Dashboard subscription', body: 'A dashboard for branches and loan officers: applicants, score bands and portfolio view, on a monthly subscription.', tag: 'SaaS' },
+    ],
+  },
+  validation: {
+    kicker: 'Validation',
+    title: 'What shopkeepers and loan officers tell us',
+    body: 'Only real interview quotes will appear here, with the speaker’s permission. We will not show invented quotes or numbers.',
+    pending: 'Interview quote not added yet',
+    slots: ['Grocery shopkeeper', 'Grocery shopkeeper', 'Loan officer'],
+    askTitle: 'What we are asking',
+    asks: ['How do you record baki today, and how much goes missing?', 'Would you trust a khata you keep by speaking?', 'Which paperwork is the biggest barrier to a loan?', 'What would a loan officer need to see to trust a shop?'],
+  },
+  faq: {
+    kicker: 'FAQ',
+    title: 'What people ask',
+    items: [
+      { q: 'Who can see my khata?', a: 'Only you. The khata lives on your phone. If you choose, you can show a lender your score and a summary, picking what is shown, for 7, 30 or 90 days. Individual transactions are never shared.' },
+      { q: 'Does it work offline?', a: 'The plan is an offline-first app: entries are stored on the phone, the speech model runs on the phone, and backups happen when online. This prototype runs entirely in the browser and sends no data anywhere.' },
+      { q: 'What does it cost?', a: 'The core khata is free for shopkeepers. Lenders and microfinance institutions pay, through report fees and a dashboard subscription.' },
+      { q: 'What if the voice gets it wrong?', a: 'Every entry appears on a slip before it is saved, and the name, amount or type can be fixed there. This prototype plays scripted sentences, so we make no accuracy claims yet; accuracy will be measured with local speakers in the pilot.' },
+      { q: 'Does the score decide the loan?', a: 'No. The score is supporting information with its reasons; the lender makes the loan decision under its own rules.' },
+      { q: 'Who owns the data?', a: 'The shopkeeper. Exporting the khata, deleting it and stopping sharing stay in the shopkeeper’s hands at all times.' },
+    ],
   },
   notFound: {
     title: 'This page is not in the khata',

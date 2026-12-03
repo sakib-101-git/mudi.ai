@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { SvgDefs } from '../components/SvgDefs'
 import { useT } from '../i18n/useT'
+import { BusinessModel } from './BusinessModel'
+import { Faq } from './Faq'
 import { Footer } from './Footer'
 import { Hero } from './Hero'
 import { HowItWorks } from './HowItWorks'
@@ -11,8 +13,14 @@ import { Roadmap } from './Roadmap'
 import { ScoreStory } from './ScoreStory'
 import { ScreenTour } from './ScreenTour'
 import { Story } from './Story'
+import { Validation } from './Validation'
+import { VideoTeaser } from './VideoTeaser'
+import { WhyMudi } from './WhyMudi'
 
-/** `/`: the showcase. Story → how it works → live phone tour → score → lenders → impact → roadmap & team. */
+/**
+ * `/`: the showcase. Story → how it works → demo video → live phone tour → score → lenders → why Mudi.ai →
+ * business model → impact → validation → FAQ → roadmap & team.
+ */
 export default function LandingPage() {
   const { t } = useT()
   useEffect(() => {
@@ -32,10 +40,15 @@ export default function LandingPage() {
         <Hero />
         <Story />
         <HowItWorks />
+        <VideoTeaser />
         <ScreenTour />
         <ScoreStory />
         <LenderTeaser />
+        <WhyMudi />
+        <BusinessModel />
         <Impact />
+        <Validation />
+        <Faq />
         <Roadmap />
       </main>
       <Footer />
