@@ -1,13 +1,18 @@
 import { useEffect } from 'react'
 import { SvgDefs } from '../components/SvgDefs'
 import { useT } from '../i18n/useT'
+import { Footer } from './Footer'
 import { Hero } from './Hero'
 import { HowItWorks } from './HowItWorks'
+import { Impact } from './Impact'
 import { LandingHeader } from './LandingHeader'
+import { LenderTeaser } from './LenderTeaser'
+import { Roadmap } from './Roadmap'
+import { ScoreStory } from './ScoreStory'
 import { ScreenTour } from './ScreenTour'
 import { Story } from './Story'
 
-/** `/`: the showcase. Story → how it works → live phone tour. */
+/** `/`: the showcase. Story → how it works → live phone tour → score → lenders → impact → roadmap & team. */
 export default function LandingPage() {
   const { t } = useT()
   useEffect(() => {
@@ -28,7 +33,12 @@ export default function LandingPage() {
         <Story />
         <HowItWorks />
         <ScreenTour />
+        <ScoreStory />
+        <LenderTeaser />
+        <Impact />
+        <Roadmap />
       </main>
+      <Footer />
     </div>
   )
 }
