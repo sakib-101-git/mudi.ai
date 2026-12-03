@@ -8,6 +8,7 @@ const Voice = lazy(() => import('./app/screens/Voice'))
 const BakiList = lazy(() => import('./app/screens/BakiList'))
 const CustomerDetail = lazy(() => import('./app/screens/CustomerDetail'))
 const Hisab = lazy(() => import('./app/screens/Hisab'))
+const Scan = lazy(() => import('./app/screens/Scan'))
 const Stock = lazy(() => import('./app/screens/Stock'))
 
 function page(C: LazyExoticComponent<ComponentType>) {
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
       { path: 'baki', Component: BakiList },
       { path: 'baki/:id', Component: CustomerDetail },
       { path: 'hisab', Component: Hisab },
+      { path: 'scan', Component: Scan },
       { path: 'stock', Component: Stock },
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
