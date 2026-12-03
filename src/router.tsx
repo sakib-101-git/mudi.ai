@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 const KitPage = lazy(() => import('./kit/KitPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
 const Home = lazy(() => import('./app/screens/Home'))
+const Voice = lazy(() => import('./app/screens/Voice'))
 
 function page(C: LazyExoticComponent<ComponentType>) {
   return (
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <AppIndex /> },
       { path: 'home', Component: Home },
+      { path: 'voice', Component: Voice },
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
   },
