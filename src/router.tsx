@@ -5,6 +5,8 @@ const KitPage = lazy(() => import('./kit/KitPage'))
 const AppLayout = lazy(() => import('./app/AppLayout'))
 const Home = lazy(() => import('./app/screens/Home'))
 const Voice = lazy(() => import('./app/screens/Voice'))
+const BakiList = lazy(() => import('./app/screens/BakiList'))
+const CustomerDetail = lazy(() => import('./app/screens/CustomerDetail'))
 
 function page(C: LazyExoticComponent<ComponentType>) {
   return (
@@ -35,6 +37,8 @@ export const router = createBrowserRouter([
       { index: true, element: <AppIndex /> },
       { path: 'home', Component: Home },
       { path: 'voice', Component: Voice },
+      { path: 'baki', Component: BakiList },
+      { path: 'baki/:id', Component: CustomerDetail },
       { path: '*', element: <Navigate to="/app/home" replace /> },
     ],
   },
