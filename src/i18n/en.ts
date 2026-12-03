@@ -1,4 +1,5 @@
 import type { Dict } from './bn'
+import { stageEn } from './stage'
 
 /** English UI copy (for judges). Must mirror the shape of bn.ts. */
 export const en: Dict = {
@@ -332,4 +333,5 @@ export const en: Dict = {
     micLabel: 'Add an entry by voice',
     main: 'Main menu',
   },
+  stage: stageEn,
 }

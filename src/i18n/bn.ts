@@ -1,3 +1,5 @@
+import { stageBn } from './stage'
+
 /** Bangla UI copy (default language). Placeholders use {name} and are filled with `fill()`. */
 export const bn = {
   meta: {
@@ -330,6 +332,7 @@ export const bn = {
     micLabel: 'কণ্ঠে হিসাব লিখুন',
     main: 'প্রধান মেনু',
   },
+  stage: stageBn,
 }
 
 export type Dict = typeof bn
